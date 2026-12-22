@@ -1,0 +1,31 @@
+[project]
+name = "conciliador-bancario"
+version = "1.0.0"
+description = "Concilia extrato bancário com lançamentos do ERP e gera relatório em Excel"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = ["pandas>=2.2,<4", "openpyxl>=3.1,<4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=9", "ruff>=0.17"]
+
+[project.scripts]
+conciliador = "conciliador.__main__:principal"
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
